@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 3,
+  "id": "decision-brief-reviewer",
+  "name": "Decision Brief Reviewer",
+  "description": "Stress-tests a product or policy decision brief from independent perspectives, then synthesizes key risks and recommendations.",
+  "inputs": [
+    {
+      "id": "topic",
+      "name": "Topic",
+      "sample": "",
+      "shared": true,
+      "required": true
+    }
+  ],
+  "outputName": "Synthesis",
+  "outputStepId": "combine",
+  "steps": [
+    {
+      "id": "work-apart",
+      "name": "Review from 3 angles",
+      "inputs": [
+        "$input:topic"
+      ],
+      "outputLabel": "Independent takes",
+      "kind": "parallel",
+      "task": "Read the decision brief carefully and write a concise, concrete critique from your assigned perspective. Identify top 2 blind spots, untested assumptions, and what evidence would change the decision.",
+      "members": 3,
+      "roles": [
+        "Skeptical CFO (unit economics, downside risk, hidden costs)",
+        "End-user advocate (adoption friction, UX/trust gaps, edge cases)",
+        "Execution lead (operational bottlenecks, dependencies, timeline realism)"
+      ]
+    },
+    {
+      "id": "combine",
+      "name": "Synthesize risk memo",
+      "inputs": [
+        "work-apart"
+      ],
+      "outputLabel": "Synthesis",
+      "kind": "single",
+      "task": "Merge the three independent critiques into a 1-page executive review memo: (1) Consensus blockers, (2) Key disagreements across CFO/User/Execution perspectives, (3) Concrete pre-launch checks required.",
+      "outputMode": "combine"
+    }
+  ]
+}
